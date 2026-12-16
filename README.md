@@ -2,7 +2,7 @@
 
 ▶ **[Play Tower of Hanoi on PewPlay](https://www.pewplay.com/tower-of-hanoi/)** — free, in your browser, no download.
 
-Rebuild the disk tower on another peg, one disk at a time, never resting a bigger disk on a smaller one. Seven disks, 127 perfect moves.
+Rebuild the lacquered disk tower on another brass peg, one disk at a time, never resting a bigger disk on a smaller one. Seven disks, 127 perfect moves.
 
 ## How to play
 
@@ -15,9 +15,12 @@ Tap or click a peg to lift its top disk, then tap another peg to drop it there, 
 | 1 / 2 / 3 keys | Select the left, middle or right peg |
 | U / Undo button | Take back the last move |
 | H / Hint button | Show the best next move |
-| Esc | Put a lifted disk back, or pause |
+| Esc | Put a lifted disk back, or pause (in fullscreen, Esc leaves fullscreen) |
 | P | Pause |
 | R / Restart button | Restart the tower |
+| Red button, top right | Fullscreen on/off, also from the menu |
+
+Lacquered numbered disks on brass pegs in a walnut tray, 3 to 8 disks, optimal hints, undo, stars, and your unfinished tower and best results saved on your device. The tower name sits at the top left, your moves big at the top centre, and the red button at the top right is fullscreen — in the menu too.
 
 ## Run it locally
 

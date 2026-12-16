@@ -3,56 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a0a0f">
+  <meta name="theme-color" content="#f7ead2">
   <title>Tower of Hanoi</title>
   <script src="ui/pewplay-theme.js"></script>
   <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="ui/pewplay-estetica.css">
 </head>
 <body>
   <main id="app">
+    <!-- Zero bars: tower panel top-left, big moves board top-centre,
+         red fullscreen + pause/sound top-right (fullscreen also in
+         the menu). Ivory/walnut/brass panels, corners barely
+         rounded, never pills. Single player: no ping. -->
     <section id="play" class="hidden" aria-label="Tower of Hanoi game">
-      <header id="head">
-        <div class="stat"><span class="stat-label">Moves</span><span class="stat-value"><span id="moves">0</span><span class="stat-sub"> / <span id="minimum">127</span></span></span></div>
-        <div class="stat"><span class="stat-label">Time</span><span id="clock" class="stat-value">0:00</span></div>
-        <div class="stat stars" aria-label="Stars you can still earn"><span class="stat-label">Stars</span><span id="stars" class="stat-value" aria-hidden="true">★★★</span></div>
-        <div class="topbar">
-          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
-          </button>
-          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-      </header>
+      <div id="hud-mode" aria-hidden="true">
+        <div class="mode-name" id="hud-mode-name">Classic Seven</div>
+        <div class="mode-sub" id="hud-mode-sub">Perfect in 127 moves</div>
+      </div>
+      <div id="scoreboard" aria-hidden="true">
+        <div class="sb-bar" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+        <div class="sb-label">MOVES</div>
+        <div class="sb-main"><span id="moves">0</span><span class="sb-of"> / <span id="minimum">127</span></span></div>
+        <div class="sb-sub"><span id="clock">0:00</span> · <span id="stars" class="sb-stars">★★★</span></div>
+      </div>
       <p id="msg" aria-live="polite"></p>
       <div id="board" role="group" aria-label="Three pegs. Activate a peg to lift its top disk, then activate another peg to drop it."></div>
       <div id="controls">
         <button id="btn-undo" class="pp-btn ctl" type="button">Undo</button>
-        <button id="btn-hint" class="pp-btn ctl" type="button">Hint</button>
+        <button id="btn-hint" class="pp-btn ctl primary" type="button">Hint</button>
         <button id="btn-restart" class="pp-btn ctl" type="button">Restart</button>
       </div>
     </section>
 
+    <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-pause" class="pp-iconbtn hidden" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+      </button>
+      <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
     <section id="start" class="pp-start" aria-labelledby="start-title">
       <div class="pp-start-inner">
         <header class="pp-start-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241b4d"/><rect x="24.5" y="7" width="3" height="34" rx="1.5" fill="#cfc8f5"/><rect x="17" y="12" width="18" height="6" rx="3" fill="#f2c14e"/><rect x="13" y="20" width="26" height="6" rx="3" fill="#e4572e"/><rect x="9" y="28" width="34" height="6" rx="3" fill="#2ea8a0"/><rect x="6" y="40" width="40" height="4" rx="2" fill="#8f83d9"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#f7ead2"/><rect x="5" y="40" width="42" height="6" rx="2" fill="#6b4423"/><rect x="24.6" y="6" width="2.8" height="35" rx="1.4" fill="#b8862e"/><circle cx="26" cy="6" r="3" fill="#d9a441"/><rect x="17" y="12" width="18" height="6" rx="3" fill="#f6c453"/><rect x="13" y="20" width="26" height="6" rx="3" fill="#d64541"/><rect x="9" y="28" width="34" height="6" rx="3" fill="#2e8b8b"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Tower of Hanoi</h1>
-            <p class="pp-start-lead">Move the whole tower to another peg, one disk at a time, never resting a bigger disk on a smaller one.</p>
+            <p class="pp-start-lead">Lacquered disks on brass pegs: move the whole tower to another peg, one disk at a time, never resting a bigger disk on a smaller one. Tap a peg or drag the disk; the red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="pp-modes">
           <article class="pp-mode">
-            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#241b4d"/><g fill="#cfc8f5"><rect x="38" y="14" width="4" height="58" rx="2"/><rect x="78" y="14" width="4" height="58" rx="2"/><rect x="118" y="14" width="4" height="58" rx="2"/></g><rect x="28" y="20" width="24" height="8" rx="4" fill="#f2c14e"/><rect x="24" y="30" width="32" height="8" rx="4" fill="#e8843c"/><rect x="20" y="40" width="40" height="8" rx="4" fill="#e4572e"/><rect x="16" y="50" width="48" height="8" rx="4" fill="#c94f7c"/><rect x="12" y="60" width="56" height="8" rx="4" fill="#7a5fd0"/><rect x="10" y="72" width="140" height="6" rx="3" fill="#8f83d9"/></svg>
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f7ead2"/><rect y="74" width="160" height="16" fill="#8a5a33"/><rect y="74" width="160" height="3" fill="#6b4423"/><g fill="#b8862e"><rect x="38" y="14" width="4" height="60" rx="2"/><rect x="78" y="14" width="4" height="60" rx="2"/><rect x="118" y="14" width="4" height="60" rx="2"/></g><g fill="#d9a441"><circle cx="40" cy="13" r="4"/><circle cx="80" cy="13" r="4"/><circle cx="120" cy="13" r="4"/></g><rect x="28" y="20" width="24" height="8" rx="4" fill="#f6c453"/><rect x="24" y="30" width="32" height="8" rx="4" fill="#ef8354"/><rect x="20" y="40" width="40" height="8" rx="4" fill="#d64541"/><rect x="16" y="50" width="48" height="8" rx="4" fill="#b84a6e"/><rect x="12" y="60" width="56" height="8" rx="4" fill="#2e8b8b"/></svg>
             <h2 class="pp-mode-title">Classic Seven</h2>
             <p class="pp-mode-text">The famous tower: seven disks, 127 moves if you play it perfectly.</p>
             <button id="btn-classic" class="pp-btn primary" type="button">Start the tower</button>
           </article>
           <article class="pp-mode">
-            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#241b4d"/><g fill="#cfc8f5"><rect x="38" y="14" width="4" height="58" rx="2"/><rect x="78" y="14" width="4" height="58" rx="2"/><rect x="118" y="14" width="4" height="58" rx="2"/></g><rect x="66" y="28" width="28" height="8" rx="4" fill="#f2c14e"/><rect x="104" y="44" width="32" height="8" rx="4" fill="#2ea8a0"/><rect x="12" y="60" width="56" height="8" rx="4" fill="#7a5fd0"/><rect x="10" y="72" width="140" height="6" rx="3" fill="#8f83d9"/></svg>
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f7ead2"/><rect y="74" width="160" height="16" fill="#8a5a33"/><rect y="74" width="160" height="3" fill="#6b4423"/><g fill="#b8862e"><rect x="38" y="14" width="4" height="60" rx="2"/><rect x="78" y="14" width="4" height="60" rx="2"/><rect x="118" y="14" width="4" height="60" rx="2"/></g><g fill="#d9a441"><circle cx="40" cy="13" r="4"/><circle cx="80" cy="13" r="4"/><circle cx="120" cy="13" r="4"/></g><rect x="66" y="28" width="28" height="8" rx="4" fill="#f6c453"/><path d="M52 24a34 18 0 0 1 56 0" fill="none" stroke="#c7431f" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/><rect x="104" y="44" width="32" height="8" rx="4" fill="#2e8b8b"/><rect x="12" y="60" width="56" height="8" rx="4" fill="#d64541"/></svg>
             <h2 class="pp-mode-title">Pick Your Tower</h2>
             <p class="pp-mode-text">Warm up with three disks, or brave all eight: 255 perfect moves.</p>
             <div class="pp-seg" id="seg-disks" role="group" aria-label="Number of disks">
@@ -74,7 +86,7 @@
     <div id="overlay" class="pp-overlay hidden">
       <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
         <div class="pp-head">
-          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241b4d"/><rect x="24.5" y="7" width="3" height="34" rx="1.5" fill="#cfc8f5"/><rect x="17" y="12" width="18" height="6" rx="3" fill="#f2c14e"/><rect x="13" y="20" width="26" height="6" rx="3" fill="#e4572e"/><rect x="9" y="28" width="34" height="6" rx="3" fill="#2ea8a0"/><rect x="6" y="40" width="40" height="4" rx="2" fill="#8f83d9"/></svg>
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="12" fill="#f7ead2"/><rect x="5" y="40" width="42" height="6" rx="2" fill="#6b4423"/><rect x="24.6" y="6" width="2.8" height="35" rx="1.4" fill="#b8862e"/><circle cx="26" cy="6" r="3" fill="#d9a441"/><rect x="17" y="12" width="18" height="6" rx="3" fill="#f6c453"/><rect x="13" y="20" width="26" height="6" rx="3" fill="#d64541"/><rect x="9" y="28" width="34" height="6" rx="3" fill="#2e8b8b"/></svg>
           <div id="ov-title" class="pp-eyebrow"></div>
           <h1 id="ov-name" class="pp-title">Tower of Hanoi</h1>
         </div>
@@ -88,6 +100,5 @@
     </div>
   </main>
   <script src="game.js"></script>
-  <script src="ui/pewplay-estetica.js"></script>
 </body>
 </html>
