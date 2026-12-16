@@ -1,9 +1,12 @@
 'use strict';
 /* Tower of Hanoi — implementazione originale PewPlay.
-   Tre pioli, dischi numerati da 1 (piccolo) a N (grande). */
+   Tre pioli d'ottone, dischi laccati numerati da 1 (piccolo) a N
+   (grande) su vassoio di noce. Zero barre: pannello torre in alto
+   a sinistra, mosse grandi in alto al centro, fullscreen rosso +
+   pausa/audio in alto a destra (fullscreen anche in menu). */
 (function () {
   var PREFIX = 'tower-of-hanoi:';
-  var COLORS = ['#f2c14e', '#e8843c', '#e4572e', '#c94f7c', '#7a5fd0', '#3f7fd0', '#2ea8a0', '#4fae62'];
+  var COLORS = ['#f6c453', '#ef8354', '#d64541', '#b84a6e', '#5b7fb8', '#2e8b8b', '#4fae62', '#7a9e43'];
   var PEG_NAMES = ['left', 'middle', 'right'];
   var $ = function (id) { return document.getElementById(id); };
   var boardEl = $('board'), msgEl = $('msg');
@@ -114,6 +117,8 @@
       pegEls[p].setAttribute('aria-label', label);
       pegEls[p].classList.toggle('legal', lifted >= 0 && legal(lifted, p));
     }
+    $('hud-mode-name').textContent = n === 7 ? 'Classic Seven' : n + ' disks';
+    $('hud-mode-sub').textContent = 'Perfect in ' + minimum() + ' moves · never bigger on smaller';
     $('moves').textContent = moves;
     $('minimum').textContent = minimum();
     $('clock').textContent = fmt(seconds);
@@ -145,6 +150,7 @@
     moves = 0; seconds = 0; lifted = -1; history = []; over = false; paused = false;
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
+    $('btn-pause').classList.remove('hidden');
     $('overlay').classList.add('hidden');
     buildBoard(); render(); clearHint();
     say('Lift the top disk from a peg, then drop it on another peg.');
@@ -157,6 +163,7 @@
     lifted = -1; history = []; over = false; paused = false;
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
+    $('btn-pause').classList.remove('hidden');
     $('overlay').classList.add('hidden');
     buildBoard(); render();
     say('Welcome back: ' + moves + ' moves so far. The tower is yours to finish.');
@@ -247,6 +254,7 @@
     paused = false; stopClock(); persist();
     $('overlay').classList.add('hidden');
     $('play').classList.add('hidden');
+    $('btn-pause').classList.add('hidden');
     $('start').classList.remove('hidden');
     refreshStart();
   }
@@ -273,7 +281,9 @@
       var g = document.createElement('span');
       g.className = 'disk'; g.id = 'ghost'; g.textContent = size;
       var w = pegEls[drag.from].clientWidth * parseFloat(diskWidth(size)) / 100;
-      g.style.width = w + 'px'; g.style.height = '38px';
+      g.style.width = w + 'px';
+      var srcDisk = pegEls[drag.from].querySelector('.disk:last-child');
+      g.style.height = (srcDisk ? srcDisk.offsetHeight : 38) + 'px';
       g.style.background = COLORS[(size - 1) % COLORS.length];
       document.body.appendChild(g); drag.ghost = g; sndLift();
     }
@@ -315,6 +325,7 @@
     if (!muted) sndLift();
   });
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && fsElement()) return; // Esc leaves fullscreen, no pause
     if (!$('overlay').classList.contains('hidden')) {
       if (e.key === 'Escape' && paused) { paused = false; $('overlay').classList.add('hidden'); }
       return;
@@ -362,5 +373,41 @@
     });
     $('record').textContent = parts.length ? 'Your best — ' + parts.join(' · ') : '';
   }
+  /* fullscreen: red button inside the game, menu included.
+     iPhone Safari has no element fullscreen: button stays hidden.
+     If the request is refused it hides too. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+      btnFs.blur();
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+
   refreshSound(); refreshStart();
+
+  // hooks for headless tests and screenshots
+  window.__towerOfHanoi = {
+    state: function () {
+      return { n: n, pegs: pegs.map(function (p) { return p.slice(); }),
+        moves: moves, minimum: minimum(), lifted: lifted, over: over, paused: paused };
+    },
+    start: newGame, peg: onPeg, hint: hint, undo: undo, pause: pauseGame
+  };
 })();
