@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Tower of Hanoi",
-  "description": "Rebuild the lacquered disk tower on another brass peg, one disk at a time, never resting a bigger disk on a smaller one. Seven disks, 127 perfect moves.",
-  "about": "Three pegs, a stack of numbered disks, and one stubborn rule: a bigger disk may never sit on a smaller one. Tower of Hanoi asks you to move the whole tower from the left peg to either of the others, lifting only the top disk each time. The classic tower has seven disks and a perfect solution of exactly 127 moves; the counter keeps your score next to that minimum while three stars show how close to flawless you still are.\n\nNew to the puzzle? Start with three disks and feel the rhythm, then climb to five, six, or the eight-disk monster with its 255-move solution. Stuck halfway? The hint button works out the best next move from wherever your disks stand, and undo takes back a move you regret. Your best result for every tower size and the puzzle you left unfinished are kept on your device, so a long tower can wait for you between visits.\n\nThe tower name sits at the top left and your moves sit big at the top centre, next to the perfect minimum, with the clock and stars underneath. Play by tapping pegs, dragging disks with mouse or finger, or with the 1, 2 and 3 keys. The red button at the top right switches fullscreen on and off from inside the game, in the menu too. It is a quiet, satisfying brain teaser for puzzle lovers and anyone curious about recursion, patterns and patient planning.",
-  "howToPlay": "Tap or click a peg to lift its top disk, then tap another peg to drop it there, or drag the disk straight onto its new peg. A disk can only land on an empty peg or on a larger disk; tapping the same peg again puts a lifted disk back. Move the whole tower onto the middle or right peg to win, in as few moves as you can. Undo (U) takes a move back and Hint (H) shows the best next move.",
+  "seoTitle": "Tower of Hanoi: Free Disk Logic Puzzle Online",
+  "description": "Tower of Hanoi free online: move the disk tower to another peg without putting a bigger disk on a smaller one. Seven disks take 127 perfect moves.",
+  "about": "Three pegs, a stack of numbered disks, and one stubborn rule: a bigger disk may never sit on a smaller one. Tower of Hanoi asks you to move the whole tower from the left peg to either of the others, lifting only the top disk each time. The classic tower has seven disks and a perfect solution of exactly 127 moves; the counter keeps your score next to that minimum while three stars show how close to flawless you still are.\n\nNew to the puzzle? Start with three disks and feel the rhythm, then climb to five, six, or the eight-disk monster with its 255-move solution. Stuck halfway? The hint button works out the best next move from wherever your disks stand, and undo takes back a move you regret. Your best result for every tower size and the puzzle you left unfinished are kept on your device, so a long tower can wait for you between visits.\n\nThe tower name sits at the top left and your moves sit big at the top centre, next to the perfect minimum, with the clock and stars underneath. Play by tapping pegs, dragging disks with mouse or finger, or with the 1, 2 and 3 keys. It is a quiet, satisfying brain teaser for puzzle lovers and anyone curious about recursion, patterns and patient planning.",
+  "howToPlay": "In Tower of Hanoi, your goal is to move the whole stack of disks from the left peg to the middle or right peg. Tap or click a peg to lift its top disk, then tap another peg to drop it, or drag the disk straight across. A disk may only land on an empty peg or on a larger disk. Tapping the same peg again puts a lifted disk back.\n\nYou win when the entire tower stands on a new peg, and the aim is to use as few moves as possible. The move counter sits next to the perfect minimum, and three stars show how close to flawless you are. You can choose a smaller or bigger tower, up to eight disks. Undo (U) takes back a move and Hint (H) shows the best next one.",
   "controls": [
     {
       "action": "Lift the top disk, or drop the lifted disk there",
@@ -47,10 +48,17 @@
     "Move the smallest disk every other turn, always cycling it in the same direction around the pegs.",
     "On the turns in between, make the only legal move that does not involve the smallest disk.",
     "Before moving a big disk, park every smaller disk together on a single peg: that little tower is the whole secret.",
-    "Lost the thread? Press Hint: it computes the shortest way home from the position you are in.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "Lost the thread? Press Hint: it computes the shortest way home from the position you are in."
   ],
   "faq": [
+    {
+      "question": "How do you solve Tower of Hanoi?",
+      "answer": "Move the smallest disk every other turn, always in the same direction around the pegs. On the turns in between, make the only legal move that does not involve the smallest disk. Repeat until the tower is rebuilt."
+    },
+    {
+      "question": "What are the rules of the Tower of Hanoi puzzle?",
+      "answer": "There are three pegs and a stack of different sized disks. Lift only the top disk, move one at a time, and never put a bigger disk on a smaller one. Move the whole tower to another peg to win."
+    },
     {
       "answer": "Yes. It is completely free and runs in your browser with no download or account needed.",
       "question": "Is Tower of Hanoi free to play?"
